@@ -1,0 +1,52 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <OutputType>WinExe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ContractRework</RootNamespace>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System" />
+    <Using Include="System.ComponentModel" />
+    <Using Include="System.IO" />
+    <Using Include="System.Linq" />
+    <Using Include="System.Globalization" />
+    <Using Include="System.Windows" />
+    <Using Include="System.Windows.Controls" />
+    <Using Include="System.Windows.Data" />
+    <Using Include="System.Windows.Markup" />
+    <Using Include="System.Windows.Media" />
+    <Using Include="SharpYaml.Serialization" />
+    <Using Include="Humanizer" />
+    <Using Include="Material.Icons" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <PackageReference Include="Humanizer.Core" Version="2.14.1" />
+    <PackageReference Include="Material.Icons.WPF" Version="2.4.1" />
+    <PackageReference Include="SharpYaml" Version="2.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="Program.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Background.png" />
+    <None Remove="Fonts\Jura-Bold.ttf" />
+    <None Remove="Fonts\Jura-Light.ttf" />
+    <None Remove="Fonts\Jura-Medium.ttf" />
+    <None Remove="Fonts\Jura-Regular.ttf" />
+    <None Remove="Fonts\Jura-SemiBold.ttf" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Background.png" CopyToOutputDirectory="PreserveNewest" />
+    <Resource Include="Fonts\*.ttf" CopyToOutputDirectory="Never" />
+  </ItemGroup>
+
+</Project>
