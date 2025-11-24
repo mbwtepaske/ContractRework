@@ -1,11 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <Nullable>enable</Nullable>
     <OutputType>WinExe</OutputType>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>ContractRework</RootNamespace>
-    <TargetFramework>net9.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
@@ -42,11 +43,13 @@
     <None Remove="Fonts\Jura-Medium.ttf" />
     <None Remove="Fonts\Jura-Regular.ttf" />
     <None Remove="Fonts\Jura-SemiBold.ttf" />
+    <None Remove="Progress.png" />
   </ItemGroup>
 
   <ItemGroup>
     <Content Include="Background.png" CopyToOutputDirectory="PreserveNewest" />
     <Resource Include="Fonts\*.ttf" CopyToOutputDirectory="Never" />
+    <Resource Include="Progress.png" CopyToOutputDirectory="Never" />
   </ItemGroup>
 
 </Project>

@@ -1,0 +1,30 @@
+﻿@inherits ModelComponentBase<Contract>
+
+<MudListItem T="Contract" @bind-Expanded="_expanded" >
+  <AvatarContent>
+    <MudIcon Icon="@_icon" />
+    <MudElement>@Model.Title</MudElement>
+  </AvatarContent>
+  <NestedList>
+    @foreach (var contract in Model.Contracts ?? [])
+    {
+      <ContractComponent Model="@contract" />
+    }
+  </NestedList>
+</MudListItem>
+
+@code
+{
+  private bool _expanded;
+  private string? _icon = Icons.Material.Filled.QuestionMark;
+
+  protected override void OnInitialized()
+  {
+    _expanded = Model.IsExpanded;
+
+    if (IconDictionary.TryGetValue(Model.Icon, out var icon))
+    {
+      _icon = icon;
+    }
+  }
+}

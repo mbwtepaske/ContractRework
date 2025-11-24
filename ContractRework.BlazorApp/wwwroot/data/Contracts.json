@@ -1,0 +1,96 @@
+﻿{
+  "categories":
+  [
+    {
+      "title": "Landing Zone Services",
+      "icon": "Headset",
+      "isCategory": true,
+      "isExpanded": true,
+      "contracts":
+      [
+        {
+          "title": "Hangar - Extra Large",
+          "icon": "Hanger",
+          "provider": "PT"
+        },
+        {
+          "title": "Hangar - Large",
+          "icon": "Hanger",
+          "provider": "PT"
+        },
+        {
+          "title": "Hangar - Medium",
+          "icon": "Hanger",
+          "provider": "PT"
+        },
+        {
+          "title": "Hangar - Small",
+          "icon": "Hanger",
+          "provider": "PT"
+        },
+        {
+          "title": "Docking - Large",
+          "icon": "Docking",
+          "provider": "PT"
+        },
+        {
+          "title": "Docking - Medium",
+          "icon": "Docking",
+          "provider": "PT"
+        },
+        {
+          "title": "Freight elevator - Zero-G",
+          "icon": "Cargo",
+          "provider": "PT"
+        },
+        {
+          "title": "Freight elevator - Landing Pad - Medium",
+          "icon": "Cargo",
+          "isExpanded": true,
+          "provider": "PT",
+          "contracts":
+          [
+            {
+              "title": "Extension",
+              "icon": "Cargo",
+              "provider": "PT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Bounty Hunter v2",
+      "icon": "Handcuffs",
+      "isCategory": true,
+      "contracts":
+      [
+        {
+          "title": "#6931 - Wanted alive: Elllliot \"Koaku\" Maltby",
+          "icon": "Handcuffs",
+          "provider": "FW",
+          "terms":
+          [
+            {
+              "type": "Reward",
+              "value": 1200000.0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "providers":
+  {
+    "FW":
+    {
+      "color": "Maroon",
+      "title": "Foxwell Enforcement"
+    },
+    "PT":
+    {
+      "color": "Cyan",
+      "title": "Port Tressler"
+    }
+  }
+}

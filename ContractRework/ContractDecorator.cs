@@ -4,8 +4,8 @@ public class ContractDecorator : Border
 {
   public static readonly DependencyProperty CommandAreaSizeProperty = DependencyProperty.Register(nameof(CommandAreaSize), typeof(Size), typeof(ContractDecorator), new PropertyMetadata(default(Size)));
 
-  private Geometry _innerGeometry;
-  private Geometry _outerGeometry;
+  private Geometry _innerGeometry = null!;
+  private Geometry _outerGeometry = null!;
   private Size _finalSize;
 
   public Size CommandAreaSize
@@ -20,20 +20,18 @@ public class ContractDecorator : Border
 
     if (_finalSize != finalSize)
     {
+      var borderThickness = BorderThickness;
       var commandArea = CommandAreaSize;
       var cornerRadius = CornerRadius;
-      var borderThickness = BorderThickness;
       var outerBoundary = new Rect(finalSize);
       var innerBoundary = new Rect(outerBoundary.TopLeft + new Vector(borderThickness.Left, borderThickness.Top), outerBoundary.BottomRight - new Vector(borderThickness.Right, borderThickness.Bottom));
-
       var outerGeometry = new StreamGeometry();
+      var innerGeometry = new StreamGeometry();
 
       using (var ctx = outerGeometry.Open())
       {
         GenerateGeometry(ctx, outerBoundary, cornerRadius, commandArea, false);
       }
-      
-      var innerGeometry = new StreamGeometry();
 
       using (var ctx = innerGeometry.Open())
       {
@@ -42,7 +40,6 @@ public class ContractDecorator : Border
       
       _innerGeometry = innerGeometry;
       _innerGeometry.Freeze();
-
       _outerGeometry = Geometry.Combine(outerGeometry, innerGeometry, GeometryCombineMode.Exclude, Transform.Identity);
       _outerGeometry.Freeze();
 

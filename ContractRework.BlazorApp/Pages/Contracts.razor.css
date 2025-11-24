@@ -1,0 +1,38 @@
+﻿.contract-icon
+{
+}
+
+  .contract-icon:first-child
+  {
+    fill: whitesmoke;
+    padding-right: 4px;
+    width: 40px;
+    height: 40px;
+  }
+
+.contract-title
+{
+  display: block;
+  font-family: "Jura";
+  font-size: 1.5em;
+}
+
+.contract-provider
+{
+  display: block;
+  font-family: "Jura";
+  font-size: 1.0em;
+}
+
+.contract-data
+{
+}
+
+.contract-data::before
+{
+  content: '';
+  fill: red;
+  position: absolute;
+  width: 100px;
+  height: 40px;
+}

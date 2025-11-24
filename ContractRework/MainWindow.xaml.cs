@@ -25,22 +25,29 @@ public partial class MainWindow : Window
           new Contract("Hangar - Large", Hanger)        { Terms = [ new ContractPeriodicFeeTerm( 8_000, TimeSpan.FromHours(8)) ]},
           new Contract("Hangar - Medium", Hanger)       { Terms = [ new ContractPeriodicFeeTerm( 2_500, TimeSpan.FromHours(8)) ]},
           new Contract("Hangar - Small", Hanger)        { Terms = [ new ContractPeriodicFeeTerm(   600, TimeSpan.FromHours(8)) ]},
-          new Contract("Docking - Large", Docker)       { Terms = [ new ContractOneTimeFeeOTerm(30_000) ]},
-          new Contract("Docking - Medium", Docker)      { Terms = [ new ContractOneTimeFeeOTerm(12_000) ]},
-          new Contract("Freight elevator - Zero-G", Forklift) { Terms = [ new ContractOneTimeFeeOTerm(120_000) ]},
+          new Contract("Docking - Large", Docker)       { Terms = [ new ContractPeriodicFeeTerm(30_000, TimeSpan.FromMinutes(30)) ]},
+          new Contract("Docking - Medium", Docker)      { Terms = [ new ContractPeriodicFeeTerm(12_000, TimeSpan.FromMinutes(30)) ]},
+          new Contract("Freight elevator - Zero-G", Forklift)
+          { 
+            Terms = [ new ContractPeriodicFeeTerm(120_000, TimeSpan.FromMinutes(20)) ]
+          },
           new Contract("Freight elevator - Landing Pad", Forklift)
           {
             AutoExpand = true,
             Commands = 
             [
               new ContractCommand("Share", Colors.LightSlateGray),
-              new ContractCommand("Abandon", Colors.DarkOrange),
+              new ContractCommand("Abandon", Colors.Red),
             ],
             Contracts  = 
             [
               new Contract("Freight elevator - Landing Pad - Extension", Add)
+              {
+                Terms = [ new ContractPeriodicFeeTerm(20_000, TimeSpan.FromMinutes(20)) ]
+              }
             ],
-            Flags = ContractFlags.Accepted
+            Flags = ContractFlags.Accepted | ContractFlags.Selected,
+            Terms = [ new ContractTimeRemainingTerm(0.75, "Remaining") ]
           }
         ]
       },
